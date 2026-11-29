@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMBA 中学地理 関東地方</title>
+<style>
+:root{--pri:#16a34a;--pri-d:#15803d;--pri-l:#dcfce7;--pink:#db2777;--pink-l:#fce7f3;--ink:#1f2937;--mute:#6b7280;--bg:#f0fdf4;--line:#d1d5db}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:var(--bg);line-height:1.9;font-size:1rem}
+header{background:var(--pri);color:#fff;padding:14px 18px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.95}
+main{max-width:820px;margin:0 auto;padding:14px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px}
+nav.toc a{background:#fff;border:1px solid var(--pri);color:var(--pri-d);border-radius:999px;padding:3px 12px;font-size:.85rem;text-decoration:none}
+nav.toc a.done{background:var(--pri);color:#fff}
+.unit-card{background:#fff;border:2px solid var(--pri-l);border-radius:14px;padding:16px 20px;margin-bottom:20px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.unit-card h2{margin:0 0 10px;font-size:1.2rem;color:var(--pri-d);border-left:6px solid var(--pri);padding-left:8px}
+.unit-card h3{margin:18px 0 4px;font-size:1.05rem;color:var(--pri-d);border-bottom:2px solid var(--pri-l);padding-bottom:2px}
+.unit-card p{margin:6px 0}
+.unit-card ol,.unit-card ul{margin:6px 0;padding-left:1.4em}
+.unit-card li{margin:4px 0}
+.unit-card b{color:#065f46}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.figs img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+.diagram{margin:10px 0;border:1px solid var(--line);border-radius:10px;padding:6px;background:#fafafa}
+.diagram svg{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:.92rem;line-height:1.6}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;vertical-align:top}
+.tbl th{background:var(--pri-l);color:var(--pri-d)}
+.tbl td:first-child{background:#f9fafb;font-weight:bold;white-space:nowrap}
+.add{background:#fff7ed;border-left:5px solid #f59e0b;border-radius:6px;padding:6px 12px;margin:6px 0;font-size:.95rem;color:#7c2d12}
+.add::before{content:'理由・補足　';font-weight:bold;color:#b45309}
+ol.add,ul.add{margin:6px 0;padding:6px 12px 6px 2em}
+ol.add::before,ul.add::before{content:none}
+.maphint{font-size:.88rem;color:#6b7280}
+.maprow{margin:4px 0}
+.maplab{font-weight:bold;color:var(--pink)}
+.q .figs img{max-width:100%;cursor:zoom-in}
+.note{font-size:.92rem;color:#92400e;background:#fef3c7;border-radius:8px;padding:6px 12px;margin-top:8px}
+.go{background:var(--pink);color:#fff;border:0;border-radius:8px;padding:9px 22px;font-size:1rem;cursor:pointer;margin-top:14px}
+.mini{display:none;margin-top:10px;background:var(--pink-l);border:2px solid #f9a8d4;border-radius:12px;padding:10px 14px}
+.mini.open{display:block}
+.mini h3{margin:0 0 6px;font-size:1rem;color:var(--pink);border:0}
+.score{font-size:.9rem;color:var(--pink);margin-left:8px}
+.pips{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.pip{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid #f9a8d4}
+.pip.on{background:var(--pink);border-color:var(--pink)}
+.help{font-size:.88rem;color:var(--mute);margin:0 0 6px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#fff;border-radius:10px;border:1px dashed var(--pink);margin-bottom:10px;min-height:42px}
+.mchip{background:#fff;border:2px solid var(--pink);color:var(--pink);border-radius:8px;padding:2px 10px;cursor:pointer;font-size:.95rem}
+.mchip.sel{background:var(--pink);color:#fff}
+.mchip.used{display:none}
+.q{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;border:2px solid transparent}
+.q.ok{border-color:var(--pri);background:#f0fdf4}
+.q.ng{animation:shake .4s}
+.q .qn{font-weight:bold;color:var(--pink);margin-right:6px}
+.mdz{display:inline-block;min-width:5.5em;min-height:1.6em;border-bottom:3px solid var(--pink);margin:0 3px;text-align:center;cursor:pointer;vertical-align:bottom;background:#fff5fa;border-radius:6px 6px 0 0;padding:0 4px}
+.mdz.filled{color:var(--ink);font-weight:bold}
+.q.ok .mdz{border-color:var(--pri);color:var(--pri-d)}
+.choices{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}
+.choice-btn{background:#fff;border:2px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;text-align:left;font-size:.95rem;line-height:1.6}
+.choice-btn.right{background:var(--pri);color:#fff;border-color:var(--pri)}
+.choice-btn.wrong{background:#fee2e2;border-color:#ef4444}
+.exp{display:none;margin-top:6px;font-size:.92rem;color:#065f46;background:#ecfdf5;border-radius:8px;padding:6px 10px}
+.q.ok .exp{display:block}
+.banner{display:none;background:var(--pri);color:#fff;border-radius:10px;padding:10px;text-align:center;font-weight:bold;margin-top:8px}
+.banner.show{display:block}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>GAMBA 中学地理　関東地方</h1>
+  <p>江原予備校　各単元の説明を読んで、確認問題で理解をたしかめましょう。</p>
+</header>
+<main>
+  <nav class="toc" id="toc"></nav>
+  <div id="units"></div>
+</main>
+
+<script>
+const FJORD_SVG='';
+const UNITS = [
+{
+  id:'u1', title:'1. 地形と気候',
+  figs:['img/fig4_setsumei.png'],
+  sections:[
+    {"h":"関東平野と関東ローム層","p":["関東平野は日本最大の平野です。低地では水田、台地では畑作がさかんです。台地は、火山灰土の関東ローム層におおわれています。","+ 関東ロームは、富士山や浅間山などの火山がふんかしたときの火山灰が積もってできた、赤茶色の土です。水がしみこみやすく、水田には向かないので、台地では畑作がさかんになりました。"]},
+    {"h":"利根川・霞ヶ浦・山地・半島","p":["利根川は、日本で最大の流域面積をもつ川です。霞ヶ浦は、琵琶湖に次ぐ面積の湖です。関東平野の北や西には、越後山脈や関東山地があります。千葉県には房総半島、神奈川県には三浦半島があります。","+ 流域面積は、その川に雨や雪どけ水が集まる範囲の広さです。利根川は関東平野の広い範囲から水を集めて、太平洋に注ぎます。房総半島の東部の海岸は、砂浜海岸です。"]},
+    {"h":"太平洋側の気候とからっ風","p":["関東地方は、太平洋側の気候です。冬は、乾燥したからっ風が吹きます。","+ 冬の北西の季節風は、日本海側で雪を降らせたあと、越後山脈をこえて関東平野へ吹きおろします。そのときには水分をほとんど失っているので、乾いた冷たい風になります。"]},
+    {"h":"小笠原諸島","p":["小笠原諸島は東京都に属し、亜熱帯の気候です。2011年に世界遺産に登録されました。","+ 小笠原諸島は、東京の都心から約1000km南の海上にあります。一年中暖かく、ほかの地域にはいない動植物が見られる自然遺産です。"]},
+    {"h":"ヒートアイランド現象","p":["大都市部では、畑や田んぼなどの緑地が減り、河川は地下を流れ、道路や建物がアスファルトやコンクリートでおおわれています。","+ そのため、水蒸気が蒸発して気温が下がる効果がなくなります。さらに、自動車の排気ガスやエアコンの室外機の熱、建物が密集して風通しが悪いことなどが重なり、都市部は周辺部より暑くなります。これをヒートアイランド現象といいます。"]}
+  ],
+  maps:[
+    {q:'地図の①②③④に当てはまる語を入れましょう。',img:'img/fig4_bangou.png',items:[['①','越後山脈'],['②','関東平野'],['③','霞ヶ浦'],['④','利根川']],extra:['琵琶湖','信濃川']},
+    {q:'地図の⑤⑥⑦⑨に当てはまる語を入れましょう。',img:'img/fig4_bangou.png',items:[['⑤','房総半島'],['⑥','三浦半島'],['⑦','関東山地'],['⑨','ヒートアイランド現象']],extra:['伊豆半島','飛騨山脈']}
+  ],
+  extra:['浅間山','信濃','季節風'],
+  fills:[
+    '関東平野の台地は、火山灰土の[関東ローム]層におおわれています。',
+    '日本で最大の流域面積をもつ川は[利根]川です。',
+    '冬に関東平野に吹く、乾燥した冷たい風を[からっ風]といいます。',
+    '小笠原諸島は東京都に属し、[亜熱帯]の気候です。',
+    '都市部が周辺部より暑くなる現象を[ヒートアイランド]現象といいます。'
+  ],
+  choices:[
+    {q:'関東ローム層におおわれた台地で、さかんな農業はどれですか。',o:['水田で米をつくる農業','畑で野菜などをつくる畑作','牛や羊を放牧する遊牧','茶をつくるプランテーション'],a:1,e:'関東ロームは水がしみこみやすいので、台地では畑作がさかんです。'},
+    {q:'冬のからっ風が乾燥している理由として、正しいものはどれですか。',o:['日本海側で雪を降らせて水分を失った風が、山をこえて吹きおろすから。','太平洋の暖流の上を通ってくるから。','砂漠の上を通ってくるから。','夏の季節風だから。'],a:0,e:'北西の季節風は、日本海側で雪を降らせて水分を失い、乾いた風になります。'},
+    {q:'ヒートアイランド現象の原因として、あてはまらないものはどれですか。',o:['緑地や水田が減ったこと','自動車の排気ガスや室外機から出る熱','建物が密集して風通しが悪いこと','川の水が増えて、蒸発が多くなったこと'],a:3,e:'蒸発による気温の低下がなくなることが原因なので、蒸発が増えるのはあてはまりません。'},
+    {q:'房総半島の東部の海岸の特徴として、正しいものはどれですか。',o:['砂浜海岸','リアス海岸','フィヨルド','サンゴ礁の海岸'],a:0,e:'房総半島の東部の海岸は、砂浜海岸です。'}
+  ]
+},
+{
+  id:'u2', title:'2. 東京と人々の営み',
+  figs:['img/fig1_setsumei.png'],
+  sections:[
+    {"h":"首都東京","p":["東京都は、国会議事堂などの国の機関が集中する日本の首都です。人口は約1400万人で、23の特別区と、周囲の市町村から成り立っています。","+ 東京都の人口は、2020年の国勢調査で約1404万人、2026年の推計では約1429万人です。特別区は、市と同じような仕事をする、東京都だけにある特別な区です。"]},
+    {"h":"関東大都市圏","p":["東京都を中心に、半径70kmの圏内にある地域を関東大都市圏といいます。東京都・神奈川県・埼玉県・千葉県と、群馬県・茨城県・栃木県、山梨県の一部をふくみます。圏内の人口は約3600万人で、日本の約1/3の人口です。"]},
+    {"h":"ドーナツ化現象とニュータウン","p":["都心部は、夜間人口より昼間人口が多くなっています。地価が安い郊外はベッドタウンとなり、夜間の人口は都心部より郊外のほうが多くなります。この現象をドーナツ化現象といいます。","都市部の過密化を防ぐために、郊外に新しくつくられた住宅地をニュータウンといいます。例：東京の多摩ニュータウン、横浜の港北ニュータウン。","+ 都心は地価が高く、住まいが少ないので、人びとは郊外に家を建てて通勤・通学します。昼は都心に人が集まり、夜は郊外にもどるので、昼間人口が夜間人口より多くなります。"]},
+    {"h":"ターミナル駅","p":["新宿・池袋・渋谷などは、デパート・ホテル・行政・ビジネス街が集まっているターミナル駅です。交通ラッシュで混雑しています。","+ ターミナル駅は、いくつもの鉄道が乗り入れ、多くの人が乗りかえに使う大きな駅です。"]},
+    {"h":"国際都市","p":["東京は、ロンドン、ニューヨークとならぶ国際的な金融都市で、外国企業の約6割が東京に集中しています。このことから、東京は国際都市とよばれます。"]},
+    {"h":"都市機能の分散","p":["中枢機能が東京に集中しているため、都市機能を分散しつつあります。その例として、次のような新都市がつくられました。","+ 埼玉県のさいたま新都心（東京のベッドタウンとして人口が増加）、神奈川県の横浜みなとみらい21、千葉県の幕張新都心、茨城県の筑波研究学園都市です。東京に人や会社が集まりすぎると、通勤ラッシュや地価の上昇が起こるため、いくつかの機能を周辺の都市に分けています。"]}
+  ],
+  maps:[
+    {q:'地図の①②③④に当てはまる新都市の名前を入れましょう。',img:'img/fig1_bangou.png',items:[['①','さいたま新都心'],['②','横浜みなとみらい21'],['③','幕張新都心'],['④','筑波研究学園都市']],extra:['多摩ニュータウン','千葉ニュータウン']}
+  ],
+  extra:['2600','1300','ベッドタウン'],
+  fills:[
+    '東京都は国会議事堂などの国の機関が集中する日本の[首都]です。',
+    '東京都の人口は約[1400]万人です。',
+    '東京都を中心に半径[70]kmの圏内にある地域を[関東大都市圏]といいます。',
+    '関東大都市圏の人口は約[3600]万人で、日本の人口の約3分の1です。',
+    '都心部の夜間人口が減り、郊外が増える現象を[ドーナツ化]現象といいます。',
+    '都市部の過密化を防ぐために郊外につくられた住宅地を[ニュータウン]といい、東京には[多摩]ニュータウン、横浜には[港北]ニュータウンがあります。',
+    '新宿・池袋・渋谷のように、多くの人が集まる駅を[ターミナル]駅といいます。',
+    '東京は、ロンドン・ニューヨークとならぶ金融都市で、[国際]都市とよばれます。'
+  ],
+  choices:[
+    {q:'都心部で、昼間の人口が夜間の人口より多い理由として、正しいものはどれですか。',o:['郊外から都心へ、通勤・通学で人が集まるから。','都心に住む人が多いから。','外国人が昼間だけ来るから。','夜は都心がしめ切られるから。'],a:0,e:'郊外に住む人が、昼間は都心の会社や学校に通うからです。'},
+    {q:'ニュータウンがつくられた目的として、正しいものはどれですか。',o:['都市部の過密化を防ぐため。','農業をさかんにするため。','港を新しくつくるため。','観光客を増やすため。'],a:0,e:'人口が集中した都市部の過密化を防ぐために、郊外につくられました。'},
+    {q:'東京の中枢機能を分散するためにつくられた新都市の組み合わせとして、正しいものはどれですか。',o:['埼玉県：さいたま新都心、千葉県：幕張新都心','神奈川県：幕張新都心、千葉県：横浜みなとみらい21','茨城県：さいたま新都心、埼玉県：筑波研究学園都市','栃木県：横浜みなとみらい21、群馬県：幕張新都心'],a:0,e:'さいたま新都心は埼玉県、幕張新都心は千葉県にあります。'},
+    {q:'東京が国際都市とよばれる理由として、正しいものはどれですか。',o:['外国企業の多くが集まる国際的な金融都市だから。','人口がもっとも多い国だから。','国際空港が一つもないから。','外国の首都だから。'],a:0,e:'ロンドン・ニューヨークとならぶ金融都市で、外国企業が集中しています。'}
+  ]
+},
+{
+  id:'u3', title:'3. 農業',
+  figs:['img/fig2_setsumei.png','img/fig6_setsumei.png','img/fig7_setsumei.png'],
+  sections:[
+    {"h":"近郊農業","p":["東京周辺では、都市向けの近郊農業がさかんです。","+ 近郊農業は、大都市の近くで、野菜や花を、新鮮なうちに出荷する農業です。大消費地に近いので、輸送の時間と費用が少なくてすみます。千葉県で野菜の占める割合が多いのも、大都市に近いからです。"]},
+    {"h":"嬬恋村の高原野菜","p":["群馬県吾妻郡の嬬恋村では、キャベツ、白菜、レタスの高原野菜の抑制栽培がさかんです。","+ 抑制栽培は、涼しい気候を利用して、ふつうより成長や出荷の時期を遅らせる栽培です。夏でも涼しい高原では、ほかの産地の出荷が少なくなる夏から秋に、野菜を出荷できます。そのため、高い値段で売れます。","+ キャベツの出荷量（2024年）は、1位が群馬県、2位が愛知県です。「愛知・群馬とくればキャベツ」と覚えましょう。"]},
+    {"h":"房総半島南部の花づくり","p":["房総半島の南部では、温暖な気候を利用して、花や野菜の促成栽培がさかんです。","+ 促成栽培は、あたたかい気候やビニールハウスを使って、ふつうより早く育てる栽培です。房総半島の南部は、暖流の黒潮の影響で冬もあたたかいので、冬から春にかけて、花や野菜を早く出荷できます。"]},
+    {"h":"各県の特産物","p":["千葉県は、らっかせいの生産が日本一です。全国の約86％（2024年）をしめます。栃木県は、工芸作物のかんぴょうの生産が日本一です。群馬県は、こんにゃくいもの生産が日本一で、全国の約97％（2024年）をしめます。","+ スイカの出荷量（2023年）は、1位が熊本県、2位が千葉県、3位が山形県です。きゅうりの出荷量（2023年）は、1位が宮崎県、2位が群馬県で、3位が埼玉県です。"]}
+  ],
+  maps:[
+    {q:'地図の①②③④に当てはまる語を入れましょう。',img:'img/fig2_bangou.png',items:[['①','近郊'],['②','嬬恋村'],['③','高原'],['④','抑制']],extra:['近畿','促成']},
+    {q:'地図の⑤⑥⑦⑧⑨⑪に当てはまる語を入れましょう。（⑩は⑨と同じ語です）',img:'img/fig2_bangou.png',items:[['⑤','栃木'],['⑥','かんぴょう'],['⑦','千葉'],['⑧','らっかせい'],['⑨','房総'],['⑪','促成']],extra:['茨城','こんにゃくいも']},
+    {q:'地図のAの村の名前と、Bの地域で行われている栽培の名前を入れましょう。',img:'img/fig5_bangou.png',items:[['A','嬬恋村'],['B','促成栽培']],extra:['抑制栽培','近郊農業']},
+    {q:'グラフ①②の農作物を入れましょう。（選択肢：みかん・りんご・かんぴょう・らっかせい・レタス・スイカ）',img:'img/fig6_bangou.png',items:[['①','らっかせい'],['②','スイカ']],extra:['みかん','りんご','かんぴょう','レタス']},
+    {q:'グラフ①②③の農作物を入れましょう。',img:'img/fig7_bangou.png',items:[['①','キャベツ'],['②','こんにゃくいも'],['③','きゅうり']],extra:['ピーマン','なす']}
+  ],
+  extra:['茶','みかん','宮崎'],
+  fills:[
+    '東京周辺では、大都市に近いことを生かした[近郊]農業がさかんです。',
+    '涼しい気候を利用して、出荷の時期を遅らせる栽培を[抑制]栽培といいます。',
+    '暖かい気候を利用して、ふつうより早く育てる栽培を[促成]栽培といいます。',
+    '房総半島の南部は、暖流の[黒潮]の影響で冬もあたたかく、花づくりがさかんです。',
+    '千葉県は[らっかせい]の生産が日本一で、栃木県は工芸作物の[かんぴょう]の生産が日本一です。',
+    '群馬県は[こんにゃくいも]の生産が日本一で、全国の約97％をしめます。'
+  ],
+  choices:[
+    {q:'千葉県で野菜の占める割合が多い理由として、正しいものはどれですか。',o:['出荷先である大都市に近いから。','人口が少ないから。','海から遠いから。','寒い気候だから。'],a:0,e:'大都市に近いと、新鮮なうちに野菜を運ぶことができます。'},
+    {q:'嬬恋村でキャベツの抑制栽培がさかんな理由として、正しいものはどれですか。',o:['夏でも涼しい気候を利用して、他の産地と出荷時期をずらせるから。','冬でもあたたかい気候を利用できるから。','雨がほとんど降らないから。','海に近く、輸送が便利だから。'],a:0,e:'夏の涼しい高原で育てると、ほかの産地の出荷が少ない時期に高く売れます。'},
+    {q:'房総半島の南部で、花の促成栽培がさかんな理由として、正しいものはどれですか。',o:['暖流の黒潮の影響で、冬もあたたかいから。','寒流の親潮の影響で、夏でも涼しいから。','火山があって、地面があたたかいから。','雪が多く、水が豊富だから。'],a:0,e:'黒潮の影響で冬もあたたかいので、冬から春に花や野菜を早く育てて出荷できます。'},
+    {q:'キャベツの出荷量（2024年）で、1位と2位の組み合わせとして、正しいものはどれですか。',o:['1位：群馬県、2位：愛知県','1位：愛知県、2位：北海道','1位：千葉県、2位：茨城県','1位：長野県、2位：群馬県'],a:0,e:'「愛知・群馬とくればキャベツ」です。出荷量は群馬県が1位です。'}
+  ]
+},
+{
+  id:'u4', title:'4. 工業',
+  figs:['img/fig3_setsumei.png'],
+  sections:[
+    {"h":"京浜工業地帯","p":["京浜工業地帯は、東京から横浜にかけて広がる工業地帯で、機械工業・化学工業・印刷出版業がさかんです。","+ 東京には情報や出版社が多く集まっているため、印刷出版業がさかんです。なお、工業出荷額が日本で最も多いのは、愛知県を中心とする中京工業地帯です。"]},
+    {"h":"京葉工業地域","p":["京葉工業地域は、東京湾の東側にある千葉県の工業地域で、鉄鋼業・石油化学工業がさかんです。","+ 東京湾を埋め立ててつくった臨海部に、鉄鋼や石油化学の工場がならんでいます。千葉市には、文化イベントなどに使われる複合コンベンションセンターの幕張メッセがあります。"]},
+    {"h":"鹿島臨海工業地域","p":["茨城県の鹿島臨海工業地域は、砂浜を深く掘って、大型タンカーが入れる港をつくりました。このような港を掘込み式の港といいます。","+ 大型タンカーで石油や鉄鉱石などを運びこむために、港を深く掘りこみました。鉄鋼業や石油化学工業がさかんです。"]},
+    {"h":"関東内陸工業地域","p":["関東内陸工業地域は、北関東自動車道などの高速道路が整備され、電気機械工業や自動車工業が発達しています。","+ 群馬県の太田市は、自動車工業がさかんで、日系ブラジル人が多い都市です。茨城県の日立市は、近くに銅山があったことから、現在は電気機械工業がさかんです。栃木県と群馬県の境の足尾銅山では、明治時代に初めて公害が発生しました。現在は閉山され、観光地になっています。"]}
+  ],
+  maps:[
+    {q:'地図の①②③④に当てはまる語を入れましょう。',img:'img/fig3_bangou.png',items:[['①','日立'],['②','足尾'],['③','鹿島'],['④','太田']],extra:['水戸','桐生']},
+    {q:'地図の⑤⑥⑦⑧に当てはまる語を入れましょう。',img:'img/fig3_bangou.png',items:[['⑤','掘込み式'],['⑥','千葉'],['⑦','関東内陸'],['⑧','幕張メッセ']],extra:['埋め立て式','幕張新都心']},
+    {q:'地図の⑨⑩に当てはまる語を入れましょう。',img:'img/fig3_bangou.png',items:[['⑨','京葉'],['⑩','京浜']],extra:['中京','阪神']}
+  ],
+  extra:['北九州','中京','瀬戸内'],
+  fills:[
+    '東京から横浜にかけて広がる[京浜]工業地帯は、機械工業・化学工業・[印刷出版]業がさかんです。',
+    '千葉県の東京湾岸にある[京葉]工業地域は、鉄鋼業と石油化学工業がさかんです。',
+    '茨城県の[鹿島]臨海工業地域には、大型タンカーが入れる[掘込み]式の港があります。',
+    '北関東自動車道などが整備された[関東内陸]工業地域では、電気機械工業や自動車工業が発達しています。',
+    '群馬県の[太田]市は自動車工業がさかんで、日系ブラジル人が多い都市です。',
+    '栃木県と群馬県の境にある[足尾]銅山では、明治時代に初めて公害が発生しました。'
+  ],
+  choices:[
+    {q:'京浜工業地帯で、印刷出版業がさかんな理由として、正しいものはどれですか。',o:['東京に、情報や出版社が多く集まっているから。','東京に、大きな炭田があるから。','東京に、広い農地があるから。','東京は、外国との貿易ができないから。'],a:0,e:'情報や出版社が多く集まる東京で、印刷出版業が発達しました。'},
+    {q:'工業出荷額が日本で最も多い工業地帯はどれですか。',o:['京浜工業地帯','中京工業地帯','京葉工業地域','関東内陸工業地域'],a:1,e:'最も出荷額が多いのは、愛知県を中心とする中京工業地帯です。'},
+    {q:'京葉工業地域の特色として、正しいものはどれですか。',o:['鉄鋼業・石油化学工業がさかんである。','自動車工業だけがさかんである。','造船業がもっともさかんである。','せんい工業がもっともさかんである。'],a:0,e:'京葉工業地域は、鉄鋼業と石油化学工業がさかんです。'},
+    {q:'関東内陸工業地域が発達した理由として、正しいものはどれですか。',o:['高速道路が整備されて、輸送が便利になったから。','港が近くにあるから。','火山があるから。','雪が多いから。'],a:0,e:'北関東自動車道などの高速道路が整備され、製品を運びやすくなりました。'}
+  ]
+},
+{
+  id:'u5', title:'5. 空港と貿易',
+  figs:['img/fig8_setsumei.png','img/fig9_setsumei.png'],
+  sections:[
+    {"h":"成田国際空港と東京国際空港","p":["千葉県には成田国際空港、東京都には東京国際空港（羽田空港）があります。","+ 成田国際空港は、外国との行き来が多い空港です。令和7年の貿易額（輸出入の合計）は約41.3兆円で、港もふくめて日本一です。羽田空港は、国内線の利用が多い空港です。"]},
+    {"h":"空港で運ばれる品物","p":["成田国際空港では、高価で軽い半導体等部品の輸送がさかんです。","+ 半導体等部品は、小さくて軽いのに高価な製品です。船より速い飛行機で運んでも、運賃にくらべて品物の価値が高いので、空港から運ばれます。"]},
+    {"h":"おもな港と空港の貿易","p":["令和7年のおもな港・空港の輸出額は、1位が成田国際空港（約20.1兆円）、2位が名古屋港（約16.4兆円）、3位が横浜港（約8.9兆円）です。","+ 名古屋港は、自動車や自動車部品の輸出が多く、港の輸出額では日本一です。"]}
+  ],
+  maps:[
+    {q:'地図のA、Bの空港名を入れましょう。',img:'img/fig8_bangou.png',items:[['A','成田国際'],['B','東京国際']],extra:['関西国際','中部国際']},
+    {q:'グラフの［ア］［イ］に当てはまる語を入れましょう。（輸出額のグラフ）',img:'img/fig9_bangou.png',items:[['ア','成田国際'],['イ','名古屋']],extra:['東京','大阪']}
+  ],
+  extra:['IC集積回路','自動車','石油'],
+  fills:[
+    '千葉県にある[成田国際]空港は、貿易額が日本一の空港です。',
+    '東京都にある[羽田]空港の正式な名前は、東京国際空港です。',
+    '成田国際空港では、高価で軽い[半導体等部品]の輸送がさかんです。',
+    '[名古屋]港は、自動車の輸出が多く、港の輸出額が日本一です。'
+  ],
+  choices:[
+    {q:'半導体等部品が、空港から運ばれる理由として、正しいものはどれですか。',o:['小さくて軽く、価値が高い製品なので、速い飛行機で運んでも採算が合うから。','重くて大きいので、船で運べないから。','安い製品なので、たくさん運べるから。','港が近くにないから。'],a:0,e:'軽くて高価な製品は、運賃が高くても飛行機で運ぶことができます。'},
+    {q:'名古屋港で、輸出が多い品物はどれですか。',o:['自動車や自動車部品','米や野菜','石炭や鉄鉱石','せんい製品'],a:0,e:'名古屋港の輸出の中心は、完成した自動車や自動車部品です。'},
+    {q:'東京湾アクアラインについて、正しい説明はどれですか。',o:['川崎市と木更津市を、海底トンネルと橋で結ぶ道路','東京と大阪を結ぶ新幹線','成田国際空港と羽田空港を結ぶ川','東京湾の埋め立て地につくった公園'],a:0,e:'東京湾アクアラインは、1997年に開通した、東京湾を横断する道路です。'},
+    {q:'圏央道（首都圏中央連絡自動車道）の特色として、正しいものはどれですか。',o:['都心から約40〜60kmの圏を環状に結び、都心の混雑をやわらげる。','都心の地下を通っている。','東京と名古屋を結んでいる。','海の上だけを通っている。'],a:0,e:'都心を通らずに、周辺の都市を結ぶ環状の高速道路です。'}
+  ]
+},
+{
+  id:'u6', title:'6. 入試によく出る内容',
+  figs:[],
+  sections:[
+    {"h":"東京一極集中と都心回帰","p":["東京圏には、日本の人口の約3割が集まっています。人口・会社・大学・情報が東京に集まりすぎることを、東京一極集中といいます。","かつては、郊外に人が移るドーナツ化現象が進みました。近年は、都心の再開発やタワーマンションの建設で、都心に人が戻る都心回帰の動きがあります。","+ 1970年代ごろから入居が始まった多摩ニュータウン（東京都）などでは、住民の高齢化や建物の老朽化が課題になっています。"]},
+    {"h":"首都直下地震と液状化","p":["南関東で起こる大地震を首都直下地震といい、今後30年以内に約70％の確率で起こると予想されています。","海や川の近くの埋め立て地や砂地では、地震のとき、地面が液体のようになる液状化現象が起こります。2011年の東日本大震災では、千葉県の浦安市などで被害が出ました。","+ 政治・経済の中心が集まっているので、被害が大きくなるおそれがあります。対策として、建物の耐震化、防潮堤、避難場所の整備、ハザードマップの作成などが進められています。"]},
+    {"h":"関東地方の世界遺産","p":["日光の社寺（栃木県、1999年）、富岡製糸場と絹産業遺産群（群馬県、2014年）、小笠原諸島（東京都、2011年）が世界遺産に登録されています。","+ 日光の社寺は東照宮などの歴史的な建物、富岡製糸場は明治時代の官営の製糸工場、小笠原諸島は独自の生き物が見られる自然遺産です。"]},
+    {"h":"関東地方の交通網","p":["東京湾アクアラインは、川崎市と木更津市（千葉県）を結ぶ道路です。圏央道は、都心から約40〜60kmの圏を環状に結ぶ高速道路です。","+ アクアラインで、東京湾を一周しなくても、神奈川県と千葉県を行き来できるようになりました。圏央道は、都心を通らずに周辺の都市を結ぶので、都心の混雑をやわらげます。"]}
+  ],
+  extra:['東京一極','ドーナツ化現象','シリコンバレー','自然'],
+  fills:[
+    '人口・会社・大学・情報が東京に集まりすぎることを東京[一極集中]といいます。',
+    '都心の再開発などで、都心に人が戻る動きを[都心回帰]といいます。',
+    '多摩ニュータウンでは、住民の[高齢化]が課題になっています。',
+    '南関東で起こる大地震を[首都直下地震]といいます。',
+    '埋め立て地などで、地震のとき地面が液体のようになる現象を[液状化]といいます。',
+    '栃木県の[日光]の社寺、群馬県の[富岡製糸場]、東京都の[小笠原]諸島は世界遺産です。',
+    '川崎市と木更津市を結ぶ道路を東京湾[アクアライン]といいます。'
+  ],
+  choices:[
+    {q:'東京一極集中の説明として、正しいものはどれですか。',o:['人・会社・情報などが東京に集まりすぎること。','東京から人がいなくなること。','東京の人口が日本でいちばん少ないこと。','東京にだけ鉄道があること。'],a:0,e:'東京に人・会社・大学・情報が集まりすぎることをいいます。'},
+    {q:'液状化が起こりやすい場所として、正しいものはどれですか。',o:['海や川の近くの埋め立て地や砂地','高い山の岩の上','かたい岩盤の台地','雪の多い高原'],a:0,e:'水をふくんだ砂地の地盤が、地震でゆすられると液体のようになります。'},
+    {q:'小笠原諸島について、正しい説明はどれですか。',o:['東京都に属し、自然遺産として世界遺産に登録されている。','神奈川県に属している。','文化遺産として登録されている。','寒帯の気候である。'],a:0,e:'小笠原諸島は東京都に属し、2011年に自然遺産として登録されました。'},
+    {q:'群馬県にある世界遺産はどれですか。',o:['日光の社寺','富岡製糸場と絹産業遺産群','小笠原諸島','法隆寺'],a:1,e:'富岡製糸場と絹産業遺産群は、群馬県にあります。'}
+  ]
+}
+];
+
+const $ = (s,r=document)=>r.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+
+const HINT={
+ 'fig4_bangou|越後山脈':'冬の北西の季節風を受ける山脈（群馬県と新潟県の境）',
+ 'fig4_bangou|関東平野':'日本最大の平野',
+ 'fig4_bangou|霞ヶ浦':'琵琶湖に次ぐ面積の湖',
+ 'fig4_bangou|利根川':'日本で最大の流域面積の川',
+ 'fig4_bangou|房総半島':'千葉県の半島。東部は砂浜海岸',
+ 'fig4_bangou|三浦半島':'神奈川県の半島',
+ 'fig4_bangou|関東山地':'関東平野の西にある山地',
+ 'fig4_bangou|ヒートアイランド現象':'都市部が周辺部より暑くなる現象',
+ 'fig1_bangou|さいたま新都心':'埼玉県。東京のベッドタウンとして人口が増加',
+ 'fig1_bangou|横浜みなとみらい21':'神奈川県の新しい都心',
+ 'fig1_bangou|幕張新都心':'千葉県の新都心',
+ 'fig1_bangou|筑波研究学園都市':'茨城県。研究機関が集まる都市',
+ 'fig2_bangou|近郊':'大都市の近くで行う農業',
+ 'fig2_bangou|嬬恋村':'群馬県。キャベツの産地',
+ 'fig2_bangou|高原':'涼しい高地でつくる野菜',
+ 'fig2_bangou|抑制':'出荷時期を遅らせる栽培',
+ 'fig2_bangou|栃木':'工芸作物のかんぴょうの産地',
+ 'fig2_bangou|かんぴょう':'ユウガオの実を細くむいてほしたもの',
+ 'fig2_bangou|千葉':'らっかせいの生産が日本一',
+ 'fig2_bangou|らっかせい':'千葉県の生産が日本一',
+ 'fig2_bangou|房総':'千葉県の半島。南部で花づくりがさかん',
+ 'fig2_bangou|促成':'ふつうより早く育てる栽培',
+ 'fig5_bangou|嬬恋村':'群馬県のキャベツの産地',
+ 'fig5_bangou|促成栽培':'あたたかい気候でふつうより早く育てる',
+ 'fig6_bangou|らっかせい':'千葉県が全国の約86％',
+ 'fig6_bangou|スイカ':'熊本県・千葉県・山形県の順に多い',
+ 'fig7_bangou|キャベツ':'ヒント：愛知・群馬で判断',
+ 'fig7_bangou|こんにゃくいも':'群馬県が全国の約97％',
+ 'fig7_bangou|きゅうり':'宮崎県・群馬県・埼玉県の順に多い',
+ 'fig3_bangou|日立':'茨城県の市。電気機械工業がさかん',
+ 'fig3_bangou|足尾':'明治時代に公害が発生した銅山',
+ 'fig3_bangou|鹿島':'茨城県の臨海工業地域',
+ 'fig3_bangou|太田':'群馬県の市。自動車工業がさかん',
+ 'fig3_bangou|掘込み式':'砂浜を深く掘ってつくった港',
+ 'fig3_bangou|千葉':'幕張メッセがある市',
+ 'fig3_bangou|関東内陸':'高速道路が整備された工業地域',
+ 'fig3_bangou|幕張メッセ':'複合コンベンションセンター',
+ 'fig3_bangou|京葉':'千葉県の東京湾岸の工業地域',
+ 'fig3_bangou|京浜':'東京から横浜にかけての工業地帯',
+ 'fig8_bangou|成田国際':'千葉県にある国際線の多い空港',
+ 'fig8_bangou|東京国際':'東京都にある空港（羽田空港）',
+ 'fig9_bangou|成田国際':'貿易額が日本一の空港',
+ 'fig9_bangou|名古屋':'自動車の輸出が多い港'
+};
+function hintOf(img,ans){const k=img.split('/').pop().replace('.png','')+'|'+ans;return HINT[k]||'';}
+function makeBank(words){
+  const st={active:null,chips:{}};
+  const bank=el('div','bank');
+  shuffle(words).forEach(w=>{
+    const c=el('span','mchip',w);c.dataset.w=w;
+    c.onclick=()=>{ if(c.classList.contains('used'))return; if(st.active)st.active.classList.remove('sel'); st.active=(st.active===c)?null:c; if(st.active)st.active.classList.add('sel'); };
+    bank.appendChild(c);st.chips[w]=c;
+  });
+  st.bank=bank;return st;
+}
+function makeBlank(st,ans,q,blanks,onOk){
+  const b=el('span','mdz','　');b.dataset.ans=ans;b.dataset.cur='';
+  b.onclick=()=>{
+    if(q.classList.contains('ok'))return;
+    if(b.dataset.cur){ st.chips[b.dataset.cur].classList.remove('used'); b.dataset.cur='';b.textContent='　';b.classList.remove('filled'); return; }
+    if(!st.active)return;
+    const w=st.active.dataset.w;b.dataset.cur=w;b.textContent=w;b.classList.add('filled');st.active.classList.remove('sel');st.active.classList.add('used');st.active=null;
+    if(blanks.every(x=>x.dataset.cur)){
+      if(blanks.every(x=>x.dataset.cur===x.dataset.ans)){q.classList.add('ok');onOk();}
+      else{q.classList.add('ng');setTimeout(()=>{q.classList.remove('ng');blanks.forEach(x=>{st.chips[x.dataset.cur].classList.remove('used');x.dataset.cur='';x.textContent='　';x.classList.remove('filled');});},700);}
+    }
+  };
+  blanks.push(b);return b;
+}
+function para(t){ if(t.startsWith('+')){const d=el('div','add',t.replace(/^\+ ?/,''));return d;} return el('p',null,t); }
+function figImg(src,alt,parent){
+  const img=new Image();img.src=src;img.alt=alt;img.title='クリックで大きく表示';img.onclick=()=>window.open(src,'_blank');
+  img.onerror=()=>{img.remove();if(parent&&!parent.children.length)parent.remove();};
+  return img;
+}
+
+function buildUnit(u){
+  const card=el('section','unit-card');card.id=u.id;
+  card.appendChild(el('h2',null,u.title));
+  if(u.figs.length){
+    const f=el('div','figs');
+    u.figs.forEach(src=>f.appendChild(figImg(src,u.title+'の図',f)));
+    card.appendChild(f);
+  }
+  u.sections.forEach(s=>{
+    card.appendChild(el('h3',null,s.h));
+    (s.p||[]).forEach(t=>card.appendChild(para(t)));
+    if(s.ol){const o=el('ol','add');s.ol.forEach(t=>o.appendChild(el('li',null,t)));card.appendChild(o);}
+    if(s.ul){const o=el('ul',s.ul[0].startsWith('+')?'add':null);s.ul.forEach(t=>o.appendChild(el('li',null,t.replace(/^\+ ?/,''))));card.appendChild(o);}
+    if(s.table){const t=el('table','tbl');let h='<tr>'+s.table.head.map(x=>'<th>'+x+'</th>').join('')+'</tr>';s.table.rows.forEach(r=>{h+='<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>';});t.innerHTML=h;card.appendChild(t);}
+    if(s.svg==='fjord'){card.appendChild(el('div','diagram',FJORD_SVG));}
+    (s.p2||[]).forEach(t=>card.appendChild(para(t)));
+    if(s.fig){const f=el('div','figs');f.appendChild(figImg(s.fig,s.h+'の図',f));card.appendChild(f);}
+  });
+  if(u.note)card.appendChild(el('div','note',u.note));
+
+  const maps=u.maps||[];
+  const total=u.fills.length+maps.length+u.choices.length;
+  const go=el('button','go','確認問題を始める');go.dataset.go=u.id;
+  const mini=el('div','mini');
+  go.onclick=()=>mini.classList.toggle('open');
+  card.appendChild(go);
+
+  const head=el('h3',null,'確認問題（全'+total+'問）<span class="score">0 / '+total+'</span>');
+  mini.appendChild(head);
+  const scoreEl=head.querySelector('.score');
+  const pips=el('div','pips');
+  const pipEls=[];for(let i=0;i<total;i++){const p=el('div','pip');pips.appendChild(p);pipEls.push(p);}
+  mini.appendChild(pips);
+  mini.appendChild(el('p','help','【空らん問題】下の語を1つ選んでから、空らんをクリックして入れます。入れた語をもどすときは、その空らんをもう一度クリックします。'));
+
+  const answers=[];u.fills.forEach(t=>{(t.match(/\[[^\]]+\]/g)||[]).forEach(m=>answers.push(m.slice(1,-1)));});
+  const st=makeBank([...new Set(answers.concat(u.extra||[]))]);
+  mini.appendChild(st.bank);
+
+  let score=0;
+  function addScore(){
+    pipEls[score].classList.add('on');score++;scoreEl.textContent=score+' / '+total;
+    if(score===total){banner.classList.add('show');const a=document.querySelector('#toc a[href="#'+u.id+'"]');if(a)a.classList.add('done');card.dataset.clear='1';}
+  }
+  let qn=0;
+  u.fills.forEach(t=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));
+    const blanks=[];
+    t.split(/(\[[^\]]+\])/).forEach(p=>{
+      if(/^\[[^\]]+\]$/.test(p)) q.appendChild(makeBlank(st,p.slice(1,-1),q,blanks,addScore));
+      else q.appendChild(document.createTextNode(p));
+    });
+    mini.appendChild(q);
+  });
+  maps.forEach(m=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));q.appendChild(document.createTextNode(m.q));
+    const f=el('div','figs');f.appendChild(figImg(m.img,'地図',f));q.appendChild(f);
+    const mst=makeBank(m.items.map(x=>x[1]).concat(m.extra||[]));
+    q.appendChild(mst.bank);
+    const blanks=[];
+    m.items.forEach(it=>{
+      const row=el('div','maprow');row.appendChild(el('span','maplab',it[0]+'　'));
+      row.appendChild(makeBlank(mst,it[1],q,blanks,addScore));
+      {const h=hintOf(m.img,it[1]);if(h)row.appendChild(el('span','maphint','　'+h));}
+      q.appendChild(row);return;
+      row.appendChild(makeBlank(mst,it[1],q,blanks,addScore));
+      q.appendChild(row);
+    });
+    mini.appendChild(q);
+  });
+  u.choices.forEach(c=>{
+    qn++;
+    const q=el('div','q');q.appendChild(el('span','qn','問'+qn));q.appendChild(document.createTextNode(c.q));
+    const box=el('div','choices');
+    c.o.forEach((opt,i)=>{
+      const b=el('button','choice-btn',opt);b.dataset.i=i;
+      b.onclick=()=>{
+        if(q.classList.contains('ok'))return;
+        if(i===c.a){b.classList.add('right');q.classList.add('ok');box.querySelectorAll('button').forEach(x=>x.disabled=true);addScore();}
+        else{b.classList.add('wrong');b.disabled=true;}
+      };
+      box.appendChild(b);
+    });
+    q.appendChild(box);
+    if(c.e)q.appendChild(el('div','exp','解説：'+c.e));
+    mini.appendChild(q);
+  });
+  const banner=el('div','banner','全問正解です。この単元は終了です。');
+  mini.appendChild(banner);
+  card.appendChild(mini);
+  return card;
+}
+
+const toc=$('#toc'),units=$('#units');
+UNITS.forEach(u=>{
+  const a=el('a',null,u.title);a.href='#'+u.id;toc.appendChild(a);
+  units.appendChild(buildUnit(u));
+});
+</script>
+</body>
+</html>
